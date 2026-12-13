@@ -35,11 +35,11 @@ pipeline {
                 sh '''
                     docker compose up -d --no-build
 
-                    curl --fail --retry 20 --retry-delay 5 --retry-connrefused \
+                    curl --fail --retry 20 --retry-delay 5 --retry-all-errors \
                         http://localhost:8080/api/v1/movies/docs \
                         -o /dev/null
 
-                    curl --fail --retry 20 --retry-delay 5 --retry-connrefused \
+                    curl --fail --retry 20 --retry-delay 5 --retry-all-errors \
                         http://localhost:8080/api/v1/casts/docs \
                         -o /dev/null
 
