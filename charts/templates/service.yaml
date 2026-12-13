@@ -1,16 +1,16 @@
+{{- range $name := list "movie" "cast" }}
+{{- $app := index $.Values $name }}
+---
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "fastapiapp.fullname" . }}
-  labels:
-    {{- include "fastapiapp.labels" . | nindent 4 }}
+  name: {{ $name }}-service
 spec:
-  type: {{ .Values.service.type }}
-  ports:
-    - port: {{ .Values.service.port }}
-      targetPort: {{ .Values.service.targetPort }}
-      nodePort: {{ .Values.service.nodePort }}
-      protocol: TCP
-      name: http
+  type: ClusterIP
   selector:
-    {{- include "fastapiapp.selectorLabels" . | nindent 4 }}
+    app: {{ $name }}-service
+  ports:
+    - port: {{ $app.port }}
+      targetPort: {{ $app.port }}
+      protocol: TCP
+{{- end }}
